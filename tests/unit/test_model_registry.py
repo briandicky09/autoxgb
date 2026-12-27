@@ -21,6 +21,8 @@ from autoxgb.mlops import ModelRegistry
         ("loss", {"loss": np.float32(0.5)}, {"loss": np.float32(0.25)}, -0.25, -50.0),
         ("score", {"score": np.int64(3)}, {"score": np.int64(5)}, 2, pytest.approx(200 / 3)),
         ("r2_up", {"r2_up": -2.0}, {"r2_up": -1.0}, 1.0, 50.0),
+        ("r2", {"r2": -0.5}, {"r2": 0.1}, pytest.approx(0.6), pytest.approx(120.0)),
+        ("r2", {"r2": 0.1}, {"r2": -0.5}, pytest.approx(-0.6), pytest.approx(-600.0)),
         ("r2_down", {"r2_down": -1.0}, {"r2_down": -2.0}, -1.0, -100.0),
     ],
 )
